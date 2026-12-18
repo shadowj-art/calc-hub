@@ -541,8 +541,9 @@
       const daily = threeMonthTotal / 91.25;
       const total = daily * 30 * (days / 365);
 
-      const y = Math.floor(days / 365);
-      const m = Math.round((days % 365) / 30.4);
+      let y = Math.floor(days / 365);
+      let m = Math.round((days % 365) / 30.4);
+      if (m === 12) { y += 1; m = 0; }
       s_total.textContent = fmt(total);
       s_daily.textContent = fmt(daily);
       s_period.textContent = `${y}년 ${m}개월`;
